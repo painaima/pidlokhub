@@ -65,7 +65,7 @@ const defaults = {
       {text:'แชต LINE',url:link.line,platform:'line',background:PLATFORMS.line.color,colorMode:'brand'},
       {text:'Facebook',url:link.facebook,platform:'facebook',background:PLATFORMS.facebook.color,colorMode:'brand'},
       {text:'Google Maps',url:link.map,platform:'googlemaps',background:PLATFORMS.googlemaps.color,colorMode:'brand'}]},
-    {id:'buttons',type:'buttons',title:'ปุ่ม DIY',layout:'stack',enabled:true,buttons:[
+    {id:'buttons',type:'buttons',title:'ลิงก์อื่นๆ',layout:'stack',enabled:true,buttons:[
       {text:'โทรหาร้าน',url:link.phone,icon:'phone',background:'#F3F3F3'},
       {text:'ที่จอดรถ',url:link.line,icon:'car',background:'#F3F3F3'}]},
     {id:'shortcuts',type:'shortcuts',title:'ทางลัดของร้าน',layout:'circles',enabled:true},
@@ -114,10 +114,11 @@ function upgradeState(state){
        social.push(b);
      });
      migrated.push({...section,title:section.title==='ช่องทางติดต่อ'?'Social Platforms':section.title,buttons:social});
-     if(custom.length)migrated.push({id:section.id+'-diy',type:'buttons',title:'ปุ่ม DIY',layout:section.layout,enabled:section.enabled,buttons:custom});
+     if(custom.length)migrated.push({id:section.id+'-diy',type:'buttons',title:'ลิงก์อื่นๆ',layout:section.layout,enabled:section.enabled,buttons:custom});
    });
    state.sections=migrated;
  }
+ state.sections.forEach(s=>{if(s.type==='buttons'&&s.title==='ปุ่ม DIY')s.title='ลิงก์อื่นๆ';});
  const previousHeaders=state.sections.filter(s=>s.type==='topbar');
  if(previousHeaders.length>1)state.legacyHeaders=[...(state.legacyHeaders||[]),...clone(previousHeaders.slice(1))];
  if(!state.header){const oldHeader=previousHeaders[0];state.header=oldHeader?{...oldHeader,id:'site-header',title:'Header'}:clone(defaults.header);}
